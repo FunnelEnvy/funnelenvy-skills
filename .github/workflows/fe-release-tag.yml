@@ -4,7 +4,7 @@ name: fe-release-tag
 # Code remote (web) session cannot perform (tag push is blocked in-session, and no
 # in-session GitHub API tag-creation path exists). Fired at the release cut via
 # workflow_dispatch (actions_run_trigger). See change-management release-operations
-# §7 `Git Release Tagging` and git-strategy.md `Remote-Session Constraints`.
+# `Git Release Tagging` and git-strategy.md `Remote-Session Constraints`.
 
 on:
   workflow_dispatch:
@@ -46,7 +46,7 @@ jobs:
 
           tag="v${VERSION}"
 
-          # Compose the annotated-tag message: the exact shape release-operations §7
+          # Compose the annotated-tag message: the exact shape release-operations
           # `Git Release Tagging` specifies — "{root resource name} v{version}".
           if [ -n "${MESSAGE_OVERRIDE}" ]; then
             msg="${MESSAGE_OVERRIDE}"
